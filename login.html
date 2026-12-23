@@ -1,0 +1,106 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Courier+Prime:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="8" cy="8" r="6" fill="none" stroke="#1F2724" stroke-width="1.5"/>
+        <circle cx="8" cy="8" r="2" fill="#D9A21B"/>
+      </svg>Curio</a>
+    <span class="links">
+      <a href="method.html" data-p="method">The method</a>
+      <a href="story.html" data-p="story">The story</a>
+      <a href="parents.html" data-p="parents">For parents</a>
+      <a href="schools.html" data-p="schools">For schools</a>
+      <a href="login.html" data-p="login">Log in</a>
+      <a href="pricing.html" class="btn">Join the pilot <span class="arw">→</span></a>
+    </span>
+  </div>
+</nav>
+
+<title>Log in — Curio</title>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="8" cy="8" r="6" fill="none" stroke="#1F2724" stroke-width="1.5"/>
+        <circle cx="8" cy="8" r="2" fill="#D9A21B"/>
+      </svg>Curio</a>
+    <span class="links">
+      <a href="method.html" data-p="method">The method</a>
+      <a href="story.html" data-p="story">The story</a>
+      <a href="parents.html" data-p="parents">For parents</a>
+      <a href="schools.html" data-p="schools">For schools</a>
+      <a href="login.html" data-p="login">Log in</a>
+      <a href="pricing.html" class="btn">Join the pilot <span class="arw">→</span></a>
+    </span>
+  </div>
+</nav>
+<section style="border-top:0;padding-top:70px">
+  <div class="wrap two" style="align-items:center">
+    <div>
+      <div class="u label r"><span class="tick"></span>Welcome back</div>
+      <h1 class="r" data-delay="80" style="font-size:clamp(2.4rem,5vw,3.8rem)">Next episode is waiting.</h1>
+      <p class="lede r" data-delay="160">Students log in to continue the story. Parents log in to read the monthly report. Nothing about the measurement appears on a student's screen.</p>
+    </div>
+    <div class="note r" data-delay="120" style="padding:34px 30px">
+      <div class="u dim" style="margin-bottom:18px">Prototype — no account is created and nothing is stored</div>
+      <div class="tabs" role="tablist" style="display:flex;gap:8px;margin-bottom:22px">
+        <button class="btn" id="tabStudent" type="button">Student</button>
+        <button class="btn ghost" id="tabParent" type="button">Parent</button>
+      </div>
+      <form id="loginForm" onsubmit="return false">
+        <label class="u dim" for="who">Student or parent name</label>
+        <input id="who" class="field" type="text" placeholder="e.g. Aarav" autocomplete="off">
+        <label class="u dim" for="code" style="margin-top:18px;display:block">School code (optional)</label>
+        <input id="code" class="field" type="text" placeholder="e.g. JAIPUR-001" autocomplete="off">
+        <p style="margin-top:24px"><button class="btn" id="go" type="button" style="width:100%;justify-content:center">Continue <span class="arw">→</span></button></p>
+      </form>
+      <p class="dim" style="font-size:.86rem;margin-top:18px">Real sign-in, with parental consent for under-18s, comes with the live platform.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var role='student';
+  var s=document.getElementById('tabStudent'),p=document.getElementById('tabParent');
+  function set(r){role=r;s.className='btn'+(r==='student'?'':' ghost');p.className='btn'+(r==='parent'?'':' ghost');}
+  s.onclick=function(){set('student')};p.onclick=function(){set('parent')};
+  document.getElementById('go').onclick=function(){
+    var n=(document.getElementById('who').value||'Aarav').trim().slice(0,24);
+    location.href=(role==='student'?'dashboard.html':'parents.html')+'?name='+encodeURIComponent(n);
+  };
+})();
+</script>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <a class="brand" href="index.html" style="font-size:1.35rem">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6" fill="none" stroke="#1F2724" stroke-width="1.5"/>
+          <circle cx="8" cy="8" r="2" fill="#D9A21B"/>
+        </svg>Curio</a>
+      <p style="margin-top:14px;max-width:36ch">Longitudinal aptitude discovery for Classes 6–10. Prototype site — not a live service.</p>
+    </div>
+    <div style="display:flex;gap:52px;flex-wrap:wrap">
+      <div>
+        <div class="u dim" style="margin-bottom:12px">Pages</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <a href="method.html">The method</a><a href="story.html">The story</a>
+          <a href="parents.html">For parents</a><a href="schools.html">For schools</a>
+          <a href="pricing.html">Pricing</a>
+        </div>
+      </div>
+      <div class="u" style="text-align:right;line-height:2">
+        <div>Pilot cohort · Jaipur</div>
+        <div>Child data held under DPDP consent</div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
